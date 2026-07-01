@@ -1,6 +1,10 @@
-# Retorna Command Center - Plugin de Gestión de Incidentes v2.7
+# Retorna Command Center - Plugin de Gestión de Incidentes v2.8
 
-Plugin de Cowork para el equipo del Command Center de Retorna. Permite crear incidentes de forma rápida y estructurada, escribiendo en la base de datos de Notion e notificando al Slack del equipo.
+Plugin de Cowork para el equipo del Command Center de Retorna. Permite crear incidentes de forma rápida y estructurada, escribiendo en la base de datos de Notion e notificando por Slack.
+
+## ✨ Novedades en v2.8
+
+- ✅ **Notificación por canal en vez de DM**: la notificación ya no se envía como DM a José Vera — ahora se publica en el canal **#incidentes-command-center**, visible para todo el equipo
 
 ## ✨ Novedades en v2.7
 
@@ -41,7 +45,7 @@ Plugin de Cowork para el equipo del Command Center de Retorna. Permite crear inc
 
 ✅ **Formulario guiado**: Recopila información estructurada del incidente paso a paso en orden lógico
 ✅ **Integración Notion**: Escribe automáticamente en la DB "CC - Incidentes v2.1"
-✅ **Notificación Slack**: Envía alerta al DM de José Vera en eventos clave
+✅ **Notificación Slack**: Publica alerta en el canal #incidentes-command-center en eventos clave
 ✅ **ID automático**: Genera IR-001, IR-002, etc. automáticamente
 
 ## Cómo Usar
@@ -129,20 +133,25 @@ Si la consulta a Notion falla (sin conexión, permisos, etc.), el plugin usa una
 
 ### Al Crear Incidente
 
-Se envía un DM personal a **José Vera** con:
+Se publica un mensaje en el canal **#incidentes-command-center** con:
 
 ```
-🎫 IR-001
+*🚨 NUEVO INCIDENTE P1 CRÍTICO — IR-001*
+
 📝 Reportado por: [Persona]
-⏰ Inicio del Incidente: 13 de junio 22:45 (UTC-4)
+⏰ Inicio: 13 de junio 22:45 (UTC-4)
 📌 Errores 500 en endpoint de remesas
-🔴 P1 Crítico
 💡 La criticidad se clasificó en P1 debido a indisponibilidad total en el procesamiento de una experiencia crítica del negocio.
+🗺️ País: Chile
 🏢 Sistema: pay-in
 💬 Síntoma: Indisponibilidad
 👥 Experiencia: Remesa
-📋 Descripción: Usuarios reportan errores al procesar remesas
-🔗 [Link a Notion]
+🌍 Origen: Interno
+📋 Usuarios reportan errores al procesar remesas
+🔗 Ticket Notion: [link]
+📄 Documento del incidente: [link]
+
+💬 Las actualizaciones y comentarios de este incidente se realizarán en el hilo de este mensaje.
 ```
 
 ### No hay notificación para transiciones de estado, ya que este plugin solo cubre la creación de incidentes.
@@ -151,7 +160,7 @@ Se envía un DM personal a **José Vera** con:
 
 - Acceso a Cowork con el plugin instalado
 - Conexión activa a Notion (DB CC - Incidentes v2.1 y Proveedores Externos)
-- Conexión activa a Slack (DM con José Vera para notificaciones)
+- Conexión activa a Slack (acceso de publicación en #incidentes-command-center para notificaciones)
 - Ser parte del equipo de Retorna
 
 ## Zona Horaria
@@ -170,7 +179,7 @@ Ejemplos:
 - Confirma conexión a Notion en Cowork
 
 **¿La notificación de Slack no llegó?**
-- Confirma que José Vera tiene Slack abierto
+- Confirma que el bot/usuario conectado tiene acceso de publicación en #incidentes-command-center
 - Verifica que el bot Cowork tiene permisos para enviar DMs
 - Revisa los logs de Cowork si está disponible
 
@@ -183,5 +192,5 @@ Ejemplos:
 
 Para dudas, mejoras o reportar bugs del plugin, contacta al equipo del Command Center de Retorna.
 
-**Versión:** 2.7.0  
+**Versión:** 2.8.0  
 **Última actualización:** Junio 2026

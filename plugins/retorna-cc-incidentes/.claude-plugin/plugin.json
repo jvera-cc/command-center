@@ -1,7 +1,7 @@
 {
   "name": "retorna-cc-incidentes",
-  "version": "2.7.0",
-  "description": "Plugin del Command Center de Retorna para gestión de incidentes. Formulario visual liviano y adaptable a modo claro/oscuro, con cálculo automático de severidad, proveedores externos sincronizados en vivo con Notion, y documento de seguimiento generado automáticamente por cada ticket.",
+  "version": "2.8.0",
+  "description": "Plugin del Command Center de Retorna para gestión de incidentes. Formulario visual liviano y adaptable a modo claro/oscuro, con cálculo automático de severidad, proveedores externos sincronizados en vivo con Notion, documento de seguimiento generado automáticamente por cada ticket, y notificación al canal #incidentes-command-center.",
   "author": {
     "name": "Retorna Command Center"
   }

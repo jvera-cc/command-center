@@ -3,7 +3,7 @@ name: crear-incidente-command-center
 description: >
   Trigger phrases: "crear incidente", "crear ticket", "reportar incidente", "nuevo incidente", "crear incident cc", "generar incidente command center". 
   This skill renders an interactive visual form in Cowork for creating a new incident in Retorna's Command Center Notion database.
-  After the user fills and submits the form, creates the incident in Notion and sends a Slack DM notification to José Vera.
+  After the user fills and submits the form, creates the incident in Notion and posts a notification to the #incidentes-command-center Slack channel.
   When origin is "Externo", shows a list of known providers with an option to specify manually if not in the list.
 ---
 
@@ -351,8 +351,8 @@ Actualiza la fila del incidente creada en el paso 3: agrega al campo **Notas Gen
 
 Si "Notas Generales" ya tiene contenido (no debería en una fila recién creada, pero por seguridad), agrega esta línea al final en vez de sobreescribir.
 
-### 7. Notificar a José Vera por Slack DM
-Busca a José Vera en Slack y envíale un DM con un titular claro al inicio, el ID Incidente, la severidad calculada, la leyenda y el link al documento.
+### 7. Notificar en el canal #incidentes-command-center
+Publica en el canal **#incidentes-command-center** (`channel_id: C0B7N7K7C21`) un mensaje con un titular claro al inicio, el ID Incidente, la severidad calculada, la leyenda y el link al documento.
 
 **Emoji del titular según severidad** (el 🚨 de sirena es exclusivo de P1, para no generar alarma innecesaria en el resto):
 

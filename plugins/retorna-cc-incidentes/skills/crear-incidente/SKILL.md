@@ -285,6 +285,15 @@ Después de crear la página en Notion:
 
 Cada ticket debe tener asociado un documento de seguimiento, creado como página hija de **"Detalles incidentes"** (`page_id: 3d9f695d2d6d42b2a3e13626039b295e`, dentro de "🧭 Gestión de incidentes Command Center" → "Command Center").
 
+**IMPORTANTE:** al llamar a `notion-create-pages`, pasa el parámetro `parent` explícitamente así (si lo omites, la página se crea suelta al nivel del workspace en vez de anidada donde corresponde):
+
+```json
+{
+  "parent": {"type": "page_id", "page_id": "3d9f695d2d6d42b2a3e13626039b295e"},
+  "pages": [ ... ]
+}
+```
+
 **Título de la página:** `📑 {fecha corta YYYY-MM-DD} — {título corto del incidente} 🔵 Creado`
 
 **Contenido** (usa `notion-create-pages` con este markdown, reemplazando los valores entre `[ ]`):
@@ -343,14 +352,23 @@ Actualiza la fila del incidente creada en el paso 3: agrega al campo **Notas Gen
 Si "Notas Generales" ya tiene contenido (no debería en una fila recién creada, pero por seguridad), agrega esta línea al final en vez de sobreescribir.
 
 ### 7. Notificar a José Vera por Slack DM
-Busca a José Vera en Slack y envíale un DM con el ID Incidente, la severidad calculada, la leyenda y el link al documento:
+Busca a José Vera en Slack y envíale un DM con un titular claro al inicio, el ID Incidente, la severidad calculada, la leyenda y el link al documento.
+
+**Emoji del titular según severidad** (el 🚨 de sirena es exclusivo de P1, para no generar alarma innecesaria en el resto):
+
+| Severidad | Emoji del titular |
+|---|---|
+| P1 Crítico | 🚨 |
+| P2 Alto | 🟠 |
+| P3 Medio | 🟡 |
+| P4 Bajo | 🟢 |
 
 ```
-🎫 IR-XXX
+*[emoji del titular] NUEVO INCIDENTE [SEVERIDAD EN MAYÚSCULAS] — IR-XXX*
+
 📝 Reportado por: [reporta]
 ⏰ Inicio: [fecha en Chile UTC-4]
 📌 [titulo]
-[emoji severidad] [severidad calculada]
 💡 [leyenda de criticidad]
 🗺️ País: [pais]
 🏢 Sistema: [sistema]

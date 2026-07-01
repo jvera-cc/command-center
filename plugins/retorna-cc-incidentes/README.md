@@ -1,6 +1,14 @@
-# Retorna Command Center - Plugin de Gestión de Incidentes v2.6
+# Retorna Command Center - Plugin de Gestión de Incidentes v2.7
 
 Plugin de Cowork para el equipo del Command Center de Retorna. Permite crear incidentes de forma rápida y estructurada, escribiendo en la base de datos de Notion e notificando al Slack del equipo.
+
+## ✨ Novedades en v2.7
+
+- ✅ **Titular explícito en Slack**: el mensaje ahora abre con `*[emoji] NUEVO INCIDENTE [SEVERIDAD] — IR-XXX*` en negrita, para que se identifique de inmediato. El 🚨 de sirena se reserva solo para P1; P2/P3/P4 usan su emoji de color (🟠/🟡/🟢) para no generar alarma innecesaria.
+
+## 🐛 Fix en v2.6.1
+
+- ✅ **Documento creado en el lugar equivocado**: el SKILL.md no especificaba el parámetro `parent` en el formato exacto que espera `notion-create-pages`, así que el documento de seguimiento se creaba como página privada suelta en el workspace en vez de anidada bajo "Detalles incidentes". Se corrigió especificando el objeto `parent` explícito.
 
 ## ✨ Novedades en v2.6
 
@@ -175,5 +183,5 @@ Ejemplos:
 
 Para dudas, mejoras o reportar bugs del plugin, contacta al equipo del Command Center de Retorna.
 
-**Versión:** 2.6.0  
+**Versión:** 2.7.0  
 **Última actualización:** Junio 2026

@@ -1,0 +1,17 @@
+{
+  "name": "command-center",
+  "owner": {
+    "name": "Retorna Command Center"
+  },
+  "metadata": {
+    "description": "Marketplace interno de plugins del Command Center de Retorna",
+    "pluginRoot": "./plugins"
+  },
+  "plugins": [
+    {
+      "name": "retorna-cc-incidentes",
+      "source": "./plugins/retorna-cc-incidentes",
+      "description": "Formulario liviano para crear incidentes, con severidad automática, proveedores sincronizados con Notion y documento de seguimiento generado por ticket"
+    }
+  ]
+}
